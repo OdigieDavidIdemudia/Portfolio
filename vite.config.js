@@ -9,4 +9,10 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  server: {
+    watch: {
+      // cv:build writes Word temp files here; watching them crashes the dev server.
+      ignored: ['**/cv/out/**', '**/.git/**'],
+    },
+  },
 })

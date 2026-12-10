@@ -12,6 +12,8 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { profile } from '../data/terminal';
 import { audioEngine } from './AudioEngine';
+// three.js is heavy: load the ambient layer after the terminal is interactive.
+const Scene3D = React.lazy(() => import('./Scene3D'));
 import {
     WhoamiOutput,
     LsOutput,
@@ -115,67 +117,71 @@ export default function Terminal() {
     const idRef        = useRef(0);
     const inputRef     = useRef(null);
     const bottomRef    = useRef(null);
-    const bootDoneRef  = useRef(false); // guard against double-run in StrictMode
-
     // Stable ID generator
     const nextId = () => ++idRef.current;
 
     // ── Boot sequence ──────────────────────────────────────────────────────
     useEffect(() => {
-        if (bootDoneRef.current) return;
-        bootDoneRef.current = true;
-
-        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
+        const timers = [];
         const mk = (type, payload) => ({ id: nextId(), type, payload });
 
-        if (reduced) {
-            // Instant — no stagger
-            setLines([
-                ...BOOT_LINES.map(t => mk('boot', t)),
-                mk('banner'),
-                mk('blank'),
-                mk('prompt', 'whoami'),
-                mk('whoami'),
-                mk('blank'),
-            ]);
-            setBootComplete(true);
-            return;
-        }
+        // Deferred by one tick: React StrictMode (dev) mounts, cleans up and
+        // mounts again, so starting the sequence immediately would have the
+        // first cleanup cancel every timer and leave the terminal empty.
+        // Starting on the next tick means the cancelled run does nothing.
+        const start = setTimeout(() => {
+            const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        // Staggered boot
-        const timers = [];
-        let delay = 0;
+            if (reduced) {
+                // Instant — no stagger
+                setLines([
+                    ...BOOT_LINES.map(t => mk('boot', t)),
+                    mk('banner'),
+                    mk('blank'),
+                    mk('prompt', 'whoami'),
+                    mk('whoami'),
+                    mk('blank'),
+                ]);
+                setBootComplete(true);
+                return;
+            }
 
-        BOOT_LINES.forEach(text => {
+            // Staggered boot
+            let delay = 0;
+
+            BOOT_LINES.forEach(text => {
+                timers.push(setTimeout(() => {
+                    setLines(p => [...p, { id: nextId(), type: 'boot', payload: text }]);
+                }, delay));
+                delay += 260;
+            });
+
+            // Banner appears after all boot lines
             timers.push(setTimeout(() => {
-                setLines(p => [...p, { id: nextId(), type: 'boot', payload: text }]);
+                setLines(p => [
+                    ...p,
+                    { id: nextId(), type: 'banner' },
+                    { id: nextId(), type: 'blank' },
+                ]);
             }, delay));
-            delay += 260;
-        });
+            delay += 480;
 
-        // Banner appears after all boot lines
-        timers.push(setTimeout(() => {
-            setLines(p => [
-                ...p,
-                { id: nextId(), type: 'banner' },
-                { id: nextId(), type: 'blank' },
-            ]);
-        }, delay));
-        delay += 480;
+            // Auto-run whoami
+            timers.push(setTimeout(() => {
+                setLines(p => [
+                    ...p,
+                    { id: nextId(), type: 'prompt', payload: 'whoami' },
+                    { id: nextId(), type: 'whoami' },
+                    { id: nextId(), type: 'blank' },
+                ]);
+                setBootComplete(true);
+            }, delay));
+        }, 0);
 
-        // Auto-run whoami
-        timers.push(setTimeout(() => {
-            setLines(p => [
-                ...p,
-                { id: nextId(), type: 'prompt', payload: 'whoami' },
-                { id: nextId(), type: 'whoami' },
-                { id: nextId(), type: 'blank' },
-            ]);
-            setBootComplete(true);
-        }, delay));
-
-        return () => timers.forEach(clearTimeout);
+        return () => {
+            clearTimeout(start);
+            timers.forEach(clearTimeout);
+        };
     }, []); // eslint-disable-line react-hooks/exhaustive-deps
 
     // ── Auto-scroll on new lines ──────────────────────────────────────────
@@ -340,6 +346,11 @@ export default function Terminal() {
     // ─────────────────────────────────────────────────────────────────────
     return (
         <div className="term-root">
+
+            {/* Ambient 3D layer: behind all content, never intercepts input. */}
+            <React.Suspense fallback={null}>
+                <Scene3D />
+            </React.Suspense>
 
             {/* ── Titlebar ─────────────────────────────────────── */}
             <header className="term-titlebar" aria-hidden="true">

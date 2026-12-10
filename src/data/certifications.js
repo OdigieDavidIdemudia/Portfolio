@@ -1,30 +1,21 @@
 export const certificationGroups = [
     {
-        label: "Core Security Foundation",
+        label: "Professional Certification",
         certifications: [
             {
-                id: "isc2-cc",
-                name: "Certified in Cybersecurity (CC)",
-                issuer: "ISC2",
-                date: "2026",
+                id: "ccep",
+                name: "Certified Cybersecurity Educator Professional (CCEP)",
+                issuer: "Red Team Leaders",
+                date: "12/2026",
                 status: "Active",
-                competency: "Foundational concepts across 5 critical security domains.",
-                verificationLink: "#"
+                competency: "Instructional design and delivery of offensive and defensive security training for enterprise audiences.",
+                verificationLink: "https://courses.redteamleaders.com/exam-completion/a1bfd4a6b3b6445f"
             }
         ]
     },
     {
         label: "Network and Infrastructure Security",
         certifications: [
-            {
-                id: "nse-3",
-                name: "NSE 3 Network Security Associate",
-                issuer: "Fortinet",
-                date: "2025",
-                status: "Validated",
-                competency: "Advanced network security architecture and Fortinet Fabric solutions.",
-                verificationLink: "#"
-            },
             {
                 id: "nse-2",
                 name: "NSE 2 Security Awareness Associate",
@@ -55,15 +46,6 @@ export const certificationGroups = [
                 date: "2026",
                 status: "In View",
                 competency: "Networking fundamentals, infrastructure, troubleshooting, and security concepts for enterprise environments.",
-                verificationLink: "#"
-            },
-            {
-                id: "comptia-secplus",
-                name: "CompTIA Security+",
-                issuer: "CompTIA",
-                date: "2026",
-                status: "In View",
-                competency: "Core security functions, threat management, cryptography, and risk mitigation across enterprise systems.",
                 verificationLink: "#"
             },
             {

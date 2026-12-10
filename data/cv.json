@@ -2,7 +2,7 @@
   "$schema": "./cv.schema.json",
   "meta": {
     "version": "1.0.0",
-    "updated": "2026-11-12",
+    "updated": "2026-12-10",
     "note": "Single source of truth for the CV and the portfolio. Edit here, then run `npm run cv:build`.",
     "github_synced_at": "2026-11-17T15:22:17.411Z"
   },
@@ -21,7 +21,7 @@
       "portfolio": "https://odigiedavididemudia.github.io/Portfolio/"
     }
   },
-  "summary": "Cybersecurity Analyst and Threat Intelligence Specialist with hands-on experience in a Security Operations Centre (SOC) environment at GTCO, one of Nigeria's leading financial institutions. Manages enterprise-grade security tooling, threat hunting, policy development, and subsidiary security deployments across a multi-entity estate. Combines network security, endpoint detection, and SIEM operations experience with automation capability, building custom Python tooling and platforms that measurably reduce analyst effort. Strong Computer Science background with a focus on proactive defence, intelligence-led security, and scalable security solutions.",
+  "summary": "Cybersecurity Analyst and Threat Intelligence Specialist with hands-on experience in a Security Operations Centre (SOC) environment at GTCO, one of Nigeria's leading financial institutions. Manages enterprise-grade security tooling, threat hunting, policy development, and subsidiary security deployments across a multi-entity estate. Expert-level operator of Imperva WAF, Cortex XDR, QRadar SIEM, Forescout NAC, Palo Alto NGFW, CIMTrak FIM, and Forcepoint DLP, with working proficiency in Imperva DAM, AlgoSec, Forcepoint Web Proxy, and Check Point Email Security, covering deployment, tuning, policy authoring, and day-to-day administration. Combines network security, endpoint detection, and SIEM operations experience with automation capability, building custom Python tooling and platforms that measurably reduce analyst effort. Strong Computer Science background with a focus on proactive defence, intelligence-led security, and scalable security solutions.",
   "experience": [
     {
       "title": "Cybersecurity Analyst & Threat Intelligence Specialist",
@@ -36,7 +36,7 @@
         "Conduct proactive threat hunting using Darktrace NDR and Cortex XDR telemetry, identifying advanced threats and lateral movement before escalation.",
         "Author threat intelligence advisories, vulnerability bulletins, and security alerts for technical and executive stakeholders; maintain threat actor and TTP tracking aligned to MITRE ATT&CK.",
         "Plan and execute security assessments across network, endpoint, and identity layers, producing findings reports with prioritised remediation guidance.",
-        "Manage security tool deployments and integrations for subsidiaries, including Forescout NAC onboarding, Forcepoint DLP policy configuration, and CheckPoint Email Security rule management.",
+        "Deploy, tune, and administer the enterprise security stack end to end: Imperva WAF and Imperva DAM, Cortex XDR, QRadar SIEM, Forescout NAC, AlgoSec, Palo Alto NGFW, CIMTrak FIM, Forcepoint DLP, and Forcepoint Web Proxy, including subsidiary onboarding and policy configuration.",
         "Administer Active Directory environments and support network administration including VLAN segmentation, firewall rule management via Palo Alto NGFW and AlgoSec, and traffic analysis using IXIA.",
         "Built and maintain a Python-based SOC toolkit for log parsing, IOC extraction, alert triage, and operational reporting, reducing manual analyst effort.",
         "Developed a threat intelligence platform integrating advisory management, threat hunt workflows, and logging to support the full intelligence lifecycle.",
@@ -70,17 +70,20 @@
     }
   ],
   "skills": {
-    "Security Platforms": [
-      "QRadar SIEM",
-      "Cortex XDR",
-      "Palo Alto NGFW",
-      "Darktrace NDR",
-      "Forescout NAC",
-      "CIMTrak FIM",
-      "AlgoSec",
-      "Forcepoint DLP",
-      "CheckPoint Email Security",
-      "IXIA"
+    "Security Tool Proficiency": [
+      "Imperva WAF (Expert)",
+      "Imperva DAM (Proficient)",
+      "Cortex XDR (Expert)",
+      "QRadar SIEM (Expert)",
+      "Forescout NAC (Expert)",
+      "AlgoSec (Proficient)",
+      "Palo Alto NGFW (Expert)",
+      "CIMTrak FIM (Expert)",
+      "Forcepoint DLP (Expert)",
+      "Forcepoint Web Proxy (Proficient)",
+      "Darktrace NDR (Proficient)",
+      "Check Point Email Security (Proficient)",
+      "IXIA (Advanced)"
     ],
     "Security Disciplines": [
       "SOC Operations",
@@ -363,9 +366,9 @@
   ],
   "certifications": [
     {
-      "name": "Certified in Cybersecurity (CC)",
-      "issuer": "ISC2",
-      "date": "2026",
+      "name": "Certified Cybersecurity Educator Professional (CCEP)",
+      "issuer": "Red Team Leaders",
+      "date": "12/2026",
       "status": "Active"
     },
     {
@@ -377,13 +380,7 @@
     {
       "name": "Fortinet NSE 2 - Network Security Associate",
       "issuer": "Fortinet",
-      "date": "2026",
-      "status": "Validated"
-    },
-    {
-      "name": "Fortinet NSE 3 - Network Security Associate",
-      "issuer": "Fortinet",
-      "date": "2026",
+      "date": "2025",
       "status": "Validated"
     }
   ],

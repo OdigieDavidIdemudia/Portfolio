@@ -4,7 +4,7 @@
  */
 
 import React from 'react';
-import { profile, skills, projects, certifications, contact, lsEntries } from '../data/terminal';
+import { profile, skills, securityTools, projects, certifications, contact, lsEntries } from '../data/terminal';
 
 // ─── Helpers ─────────────────────────────────────────────────────────────────
 
@@ -65,6 +65,14 @@ export function LsOutput() {
 }
 
 // ─── SkillsOutput ─────────────────────────────────────────────────────────────
+
+// Expert reads as the strongest signal (green), Advanced cyan, Proficient slate.
+const TOOL_LEVEL_CLASS = {
+    Expert: 'c-green',
+    Advanced: 'c-cyan',
+    Proficient: 'c-slate',
+};
+
 export function SkillsOutput() {
     return (
         <div className="output-block">
@@ -85,6 +93,21 @@ export function SkillsOutput() {
                             <span className="skill-bullet c-dim">▸</span>
                             {s}
                         </p>
+                    ))}
+                </div>
+            </div>
+
+            <div className="tools-block">
+                <p className="skills-label">Security Tool Proficiency</p>
+                <div className="tools-grid">
+                    {securityTools.map((t) => (
+                        <div key={t.name} className="tool-row">
+                            <span className="tool-name">{t.name}</span>
+                            <span className="tool-area">{t.area}</span>
+                            <span className={`tool-level ${TOOL_LEVEL_CLASS[t.level] || 'c-dim'}`}>
+                                {t.level}
+                            </span>
+                        </div>
                     ))}
                 </div>
             </div>
@@ -163,6 +186,16 @@ export function CertsOutput() {
                                     </span>
                                 </span>
                                 <span className="cert-issuer">{cert.issuer}</span>
+                                {cert.verificationLink && cert.verificationLink !== '#' ? (
+                                    <a
+                                        className="cert-verify"
+                                        href={cert.verificationLink}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                    >
+                                        verify ↗
+                                    </a>
+                                ) : null}
                                 <span className={`cert-badge ${badgeClass(cert.status)}`}>
                                     {badgeLabel(cert.status)}
                                 </span>

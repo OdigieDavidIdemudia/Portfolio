@@ -12,6 +12,7 @@
   --accent-cyan:  #5fd4d6;
   --accent-red:   #ff5f56;
   --accent-green: #6fcf7a;
+  --accent-slate: #8ea8c8;
   --border-grid:  #23201a;
 
   --font: 'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
@@ -108,6 +109,7 @@ body::after {
    COLOR HELPERS
    ═══════════════════════════════════════════════════════════ */
 .c-green  { color: var(--accent-green); }
+.c-slate  { color: var(--accent-slate); }
 .c-cyan   { color: var(--accent-cyan);  }
 .c-bright { color: var(--fg-bright);    }
 .c-dim    { color: var(--fg-dim);       }
@@ -118,12 +120,40 @@ body::after {
    LAYOUT — terminal root
    ═══════════════════════════════════════════════════════════ */
 .term-root {
+  position: relative;
   display: flex;
   flex-direction: column;
   height: 100dvh;
-  background: var(--bg);
   overflow: hidden;
+  background:
+    radial-gradient(ellipse 55% 45% at 12% 0%, rgba(255, 176, 0, 0.055), transparent 70%),
+    radial-gradient(ellipse 50% 50% at 88% 100%, rgba(95, 212, 214, 0.045), transparent 70%),
+    var(--bg);
 }
+
+/* Ambient three.js layer: sits behind every terminal element. */
+.scene3d {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.scene3d canvas {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.term-scrollback,
+.term-titlebar,
+.term-inputbar {
+  position: relative;
+  z-index: 1;
+}
+
+.term-titlebar { z-index: 200; }
+.term-inputbar { z-index: 100; }
 
 /* ─── Titlebar ──────────────────────────────────────────── */
 .term-titlebar {
@@ -321,6 +351,9 @@ body::after {
   user-select: none;
   white-space: pre;
   overflow-x: auto;
+  text-shadow:
+    0 0 2px rgba(255, 209, 102, 0.35),
+    0 0 24px rgba(255, 176, 0, 0.22);
 }
 
 .banner-subtitle {
@@ -442,6 +475,58 @@ body::after {
   user-select: none;
 }
 
+/* Enterprise security tool proficiency */
+.tools-block {
+  margin-top: 22px;
+}
+
+.tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 0 32px;
+}
+
+.tool-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--border-grid);
+  min-width: 0;
+}
+
+.tool-row:hover {
+  background: rgba(255, 176, 0, 0.04);
+}
+
+.tool-name {
+  color: var(--fg-bright);
+  font-size: 0.9em;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+
+.tool-area {
+  color: var(--fg-dim);
+  font-size: 0.76em;
+  letter-spacing: 0.02em;
+  text-align: right;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tool-level {
+  flex: 0 0 auto;
+  font-size: 0.72em;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: right;
+}
+
 /* ─── projects ──────────────────────────────────────────── */
 .projects-list {
   display: flex;
@@ -453,11 +538,14 @@ body::after {
   border: 1px solid var(--border-grid);
   border-radius: 3px;
   padding: 12px 14px;
-  transition: border-color 0.15s ease;
+  background: linear-gradient(180deg, rgba(18, 20, 15, 0.55), rgba(11, 13, 10, 0.25));
+  transition: border-color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .project-card:hover {
   border-color: var(--fg-dim);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px -14px rgba(255, 176, 0, 0.55);
 }
 
 .project-header {
@@ -548,7 +636,7 @@ body::after {
 
 .cert-row {
   display: grid;
-  grid-template-columns: 1fr auto auto;
+  grid-template-columns: 1fr auto auto auto;
   gap: 10px 18px;
   align-items: baseline;
   padding: 3px 0;
@@ -556,6 +644,14 @@ body::after {
 
 .cert-name   { color: var(--fg-primary); font-size: 0.92em; }
 .cert-issuer { color: var(--fg-dim); font-size: 0.85em; text-align: right; }
+
+.cert-verify {
+  font-size: 0.76em;
+  color: var(--accent-cyan);
+  opacity: 0.75;
+  white-space: nowrap;
+}
+.cert-verify:hover { opacity: 1; text-decoration: none; }
 
 .cert-badge {
   font-size: 10px;
@@ -625,11 +721,16 @@ body::after {
   .skills-cols { gap: 28px; }
 
   .cert-row {
-    grid-template-columns: 1fr auto;
+    grid-template-columns: 1fr auto auto;
   }
   .cert-issuer { display: none; }
 
+  .tools-grid { grid-template-columns: 1fr; }
+
   .project-links { display: none; }
+
+  /* Keep the 3D layer off small screens: it competes with the text. */
+  .scene3d { display: none; }
 
   .term-scrollback { padding-bottom: 130px; }
 }

@@ -17,7 +17,7 @@ export const profile = {
         "offensive security knowledge and defensive software engineering.",
         "Focused on SOC tooling, detection engineering, and secure systems design.",
     ],
-    location: "United Kingdom",
+    location: "Africa",
     status: "Open to opportunities",
     stats: {
         experience: "3+ years development",
@@ -51,6 +51,22 @@ export const skills = {
 };
 
 // ─── Projects ────────────────────────────────────────────────────────────────
+// Enterprise security stack - every tool operated hands-on, end to end.
+export const securityTools = [
+    { name: "Imperva WAF",               area: "Web application firewall", level: "Expert" },
+    { name: "Imperva DAM",               area: "Database monitoring",     level: "Proficient" },
+    { name: "Cortex XDR",                area: "Endpoint / XDR",         level: "Expert" },
+    { name: "QRadar SIEM",               area: "SIEM and log pipeline",  level: "Expert" },
+    { name: "Forescout NAC",             area: "Network access control", level: "Expert" },
+    { name: "AlgoSec",                   area: "Firewall policy management", level: "Proficient" },
+    { name: "Palo Alto NGFW",            area: "Next-gen firewall",      level: "Expert" },
+    { name: "CIMTrak FIM",               area: "File integrity monitoring", level: "Expert" },
+    { name: "Forcepoint DLP",            area: "Data loss prevention",   level: "Expert" },
+    { name: "Forcepoint Web Proxy",      area: "Web gateway",            level: "Proficient" },
+    { name: "Darktrace NDR",             area: "Network detection",      level: "Proficient" },
+    { name: "Check Point Email",         area: "Email security",         level: "Proficient" },
+];
+
 export const projects = rawProjects.map((p) => ({
     id: p.id,
     name: p.title,
@@ -69,6 +85,7 @@ export const certifications = certificationGroups.map((group) => ({
         issuer: c.issuer,
         date: c.date,
         status: c.status, // "Active" | "Validated" | "In View"
+        verificationLink: c.verificationLink,
     })),
 }));
 
