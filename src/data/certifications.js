@@ -3,6 +3,15 @@ export const certificationGroups = [
         label: "Professional Certification",
         certifications: [
             {
+                id: "opswat-ocfa",
+                name: "OPSWAT Cybersecurity Fundamentals Associate (OCFA)",
+                issuer: "OPSWAT Academy",
+                date: "12/2026",
+                status: "Active",
+                competency: "Foundations of information security, cybersecurity, and ethical hacking; security technologies, career paths, and skills for entry level cybersecurity roles.",
+                verificationLink: "https://learn.opswatacademy.com/certificate/LuEAz0zcIw"
+            },
+            {
                 id: "ccep",
                 name: "Certified Cybersecurity Educator Professional (CCEP)",
                 issuer: "Red Team Leaders",

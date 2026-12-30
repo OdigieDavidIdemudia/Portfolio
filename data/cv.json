@@ -2,7 +2,7 @@
   "$schema": "./cv.schema.json",
   "meta": {
     "version": "1.0.0",
-    "updated": "2026-12-10",
+    "updated": "2026-12-30",
     "note": "Single source of truth for the CV and the portfolio. Edit here, then run `npm run cv:build`.",
     "github_synced_at": "2026-11-17T15:22:17.411Z"
   },
@@ -365,6 +365,12 @@
     }
   ],
   "certifications": [
+    {
+      "name": "OPSWAT Cybersecurity Fundamentals Associate (OCFA)",
+      "issuer": "OPSWAT Academy",
+      "date": "12/2026",
+      "status": "Active"
+    },
     {
       "name": "Certified Cybersecurity Educator Professional (CCEP)",
       "issuer": "Red Team Leaders",
