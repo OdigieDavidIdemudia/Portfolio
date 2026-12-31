@@ -3,6 +3,15 @@ export const certificationGroups = [
         label: "Professional Certification",
         certifications: [
             {
+                id: "ibm-getting-started-cybersecurity",
+                name: "Getting Started with Cybersecurity",
+                issuer: "IBM SkillsBuild",
+                date: "12/2026",
+                status: "Active",
+                competency: "Foundational cybersecurity, data privacy, the CIA triad, threat types, malware protection, and cybersecurity career paths.",
+                verificationLink: "https://www.credly.com/badges/8fd56efa-9b6a-49ca-aff2-3a6a0fe33834/public_url"
+            },
+            {
                 id: "opswat-ocfa",
                 name: "OPSWAT Cybersecurity Fundamentals Associate (OCFA)",
                 issuer: "OPSWAT Academy",

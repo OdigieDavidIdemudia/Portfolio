@@ -366,6 +366,12 @@
   ],
   "certifications": [
     {
+      "name": "Getting Started with Cybersecurity",
+      "issuer": "IBM SkillsBuild",
+      "date": "12/2026",
+      "status": "Active"
+    },
+    {
       "name": "OPSWAT Cybersecurity Fundamentals Associate (OCFA)",
       "issuer": "OPSWAT Academy",
       "date": "12/2026",
