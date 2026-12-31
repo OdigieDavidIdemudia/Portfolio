@@ -4,7 +4,7 @@
     "version": "1.0.0",
     "updated": "2026-12-30",
     "note": "Single source of truth for the CV and the portfolio. Edit here, then run `npm run cv:build`.",
-    "github_synced_at": "2026-11-17T15:22:17.411Z"
+    "github_synced_at": "2026-12-31T13:10:48.494Z"
   },
   "profile": {
     "name": "David Idemudia Odigie",
@@ -176,13 +176,33 @@
         "page": "https://odigiedavididemudia.github.io/AgentIde/publication/"
       },
       "language": "Go",
-      "topics": [],
+      "topics": [
+        "assessment",
+        "cybersecurity",
+        "edr",
+        "endpoint-security",
+        "go",
+        "mitre-attack",
+        "purple-team",
+        "red-team",
+        "security-tools",
+        "xdr"
+      ],
       "techStack": [
-        "Go"
+        "Go",
+        "assessment",
+        "cybersecurity",
+        "edr",
+        "endpoint-security",
+        "mitre-attack",
+        "purple-team",
+        "red-team",
+        "security-tools",
+        "xdr"
       ],
       "stars": 1,
-      "pushed_at": "2026-10-20T12:31:10Z",
-      "updated_at": "2026-10-20T12:31:16Z",
+      "pushed_at": "2026-12-30T16:35:08Z",
+      "updated_at": "2026-12-30T16:34:45Z",
       "hidden": false,
       "source": "github"
     },
