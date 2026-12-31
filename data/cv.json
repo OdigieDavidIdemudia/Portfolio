@@ -386,6 +386,12 @@
   ],
   "certifications": [
     {
+      "name": "Fortinet NSE 3 - FortiGate 7.6 Operator",
+      "issuer": "Fortinet",
+      "date": "12/2026",
+      "status": "Active"
+    },
+    {
       "name": "Getting Started with Cybersecurity",
       "issuer": "IBM SkillsBuild",
       "date": "12/2026",

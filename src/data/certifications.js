@@ -35,6 +35,15 @@ export const certificationGroups = [
         label: "Network and Infrastructure Security",
         certifications: [
             {
+                id: "fortinet-nse-3",
+                name: "Fortinet NSE 3 - FortiGate 7.6 Operator",
+                issuer: "Fortinet",
+                date: "12/2026",
+                status: "Active",
+                competency: "FortiGate administration: system settings, firewall policies, logging, authentication, SSL inspection, malware protection, web filtering, IPS, application control, ZTNA, IPsec VPN, HA, FortiLink and cloud deployment.",
+                verificationLink: "https://training.fortinet.com/local/cert/my/"
+            },
+            {
                 id: "nse-2",
                 name: "NSE 2 Security Awareness Associate",
                 issuer: "Fortinet",
